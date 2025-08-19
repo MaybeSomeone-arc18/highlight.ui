@@ -1,0 +1,248 @@
+/* Sticky Highlights - Content Styles */
+
+/* Highlight styles */
+.sticky-highlight {
+  background-color: #ffeb3b !important; /* Default yellow */
+  border-radius: 2px !important;
+  padding: 1px 2px !important;
+  margin: 0 1px !important;
+  transition: background-color 0.2s ease !important;
+  cursor: pointer !important;
+  position: relative !important;
+  display: inline !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+.sticky-highlight.sticky-hover {
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2) !important;
+}
+
+.sticky-highlight:hover {
+  background-color: #fdd835 !important; /* Darker yellow on hover */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Flash animation for newly created highlights */
+.sticky-flash {
+  outline: 2px solid rgba(26, 115, 232, 0.8) !important;
+  animation: sticky-flash-anim 1.5s ease-out 1 !important;
+}
+
+@keyframes sticky-flash-anim {
+  0% { outline-offset: 0px; opacity: 0.9; }
+  100% { outline-offset: 6px; opacity: 1; }
+}
+
+/* Color variants */
+.sticky-highlight.yellow {
+  background-color: #ffeb3b !important;
+}
+
+.sticky-highlight.yellow:hover {
+  background-color: #fdd835 !important;
+}
+
+.sticky-highlight.green {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.sticky-highlight.green:hover {
+  background-color: #45a049 !important;
+}
+
+.sticky-highlight.pink {
+  background-color: #e91e63 !important;
+  color: white !important;
+}
+
+.sticky-highlight.pink:hover {
+  background-color: #c2185b !important;
+}
+
+/* Drawing overlay */
+.sticky-drawing-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important; /* Maximum z-index */
+  pointer-events: none !important;
+  background: transparent !important;
+}
+
+.sticky-drawing-overlay.active {
+  pointer-events: auto !important;
+}
+
+.sticky-drawing-canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: crosshair !important;
+}
+
+/* Drawing toolbar */
+.sticky-drawing-toolbar {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 2147483648 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  pointer-events: auto !important;
+}
+
+.sticky-drawing-toolbar button {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+  background: white !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  transition: all 0.2s ease !important;
+}
+
+.sticky-drawing-toolbar button:hover {
+  background: #f5f5f5 !important;
+  border-color: #999 !important;
+}
+
+.sticky-drawing-toolbar button.active {
+  background: #007bff !important;
+  color: white !important;
+  border-color: #0056b3 !important;
+}
+
+/* Floating toggle button */
+.sticky-toggle-button {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  background: #007bff !important;
+  color: white !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 20px !important;
+  transition: all 0.2s ease !important;
+  pointer-events: auto !important;
+}
+
+.sticky-toggle-button:hover {
+  background: #0056b3 !important;
+  transform: scale(1.1) !important;
+}
+
+.sticky-toggle-button.active {
+  background: #dc3545 !important;
+}
+
+/* Ensure overlay doesn't block page interactions when off */
+.sticky-drawing-overlay {
+  pointer-events: none !important;
+}
+.sticky-drawing-overlay.active {
+  pointer-events: auto !important;
+}
+
+/* Selection indicator */
+.sticky-selection-indicator {
+  position: fixed !important;
+  background: rgba(0, 123, 255, 0.2) !important;
+  border: 2px solid #007bff !important;
+  border-radius: 4px !important;
+  pointer-events: none !important;
+  z-index: 2147483645 !important;
+  animation: sticky-pulse 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes sticky-pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Context menu styles */
+.sticky-context-menu {
+  position: fixed !important;
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 2147483649 !important;
+  pointer-events: auto !important;
+  min-width: 120px !important;
+}
+
+.sticky-context-menu-item {
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  border: none !important;
+  background: none !important;
+  width: 100% !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.sticky-context-menu-item:hover {
+  background: #f5f5f5 !important;
+}
+
+.sticky-context-menu-item:first-child {
+  border-radius: 4px 4px 0 0 !important;
+}
+
+.sticky-context-menu-item:last-child {
+  border-radius: 0 0 4px 4px !important;
+}
+
+/* Utility classes */
+.sticky-hidden {
+  display: none !important;
+}
+
+.sticky-no-select {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Ensure highlights work in various contexts */
+.sticky-highlight * {
+  background-color: inherit !important;
+  color: inherit !important;
+}
+
+/* Override any existing highlight styles */
+::selection {
+  background-color: rgba(0, 123, 255, 0.3) !important;
+}
+
+::-moz-selection {
+  background-color: rgba(0, 123, 255, 0.3) !important;
+}
